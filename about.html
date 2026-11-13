@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- page settings and screen sizing -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f5c45">
+  <title>About | Halal Bites Bangkok</title>
+
+  <link rel="stylesheet" href="./vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- responsive -->
+  <nav class="navbar navbar-expand-lg sticky-top py-3" data-bs-theme="dark" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Halal Bites Bangkok
+      </a>
+
+      <!-- hamburger -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="./index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./restaurants.html">Restaurants</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./halal-guide.html">Halal Guide</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="./about.html">About</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Shared page header -->
+    <header class="page-header text-center">
+      <div class="container">
+        <span class="badge text-bg-success rounded-pill mb-3">Our Story</span>
+        <h1>About Halal Bites Bangkok</h1>
+        <p class="mb-0">A simple guide created to make halal dining in Bangkok easier to explore.</p>
+      </div>
+    </header>
+
+    <section class="about-section">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-12 col-lg-7">
+            <span class="section-kicker">Our purpose</span>
+            <h2>Why We Created This Website</h2>
+            <p>Halal Bites Bangkok helps visitors discover halal-friendly food around the city. It brings restaurant ideas and food categories together in one easy-to-explore place.</p>
+            <p>We also share basic halal information to help visitors ask useful questions before choosing a meal. The website is a beginner frontend project designed to make browsing simple.</p>
+            <ul class="check-list mb-0">
+              <li>Discover halal-friendly restaurants</li>
+              <li>Explore different food categories</li>
+              <li>Learn basic halal information</li>
+            </ul>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="card creator-card">
+              <div class="card-body p-4">
+                <span class="section-kicker">The creator</span>
+                <h2 class="h4">Created by Hasif Salika</h2>
+                <p class="mb-1">College of Social Communication Innovation</p>
+                <p>Srinakharinwirot University</p>
+                <dl class="creator-meta">
+                  <dt>Project type</dt>
+                  <dd>Frontend Website</dd>
+                  <dt>Technologies</dt>
+                  <dd>HTML, CSS, Bootstrap and JavaScript</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-12 col-lg-5">
+            <span class="section-kicker">Get in touch</span>
+            <h2>Contact Us</h2>
+            <p>This form is for demonstration only. Use it to try the form fields; messages are not delivered.</p>
+            <div class="demo-note" role="note">Demo form: No information will be sent or stored.</div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <form class="contact-form" action="#" autocomplete="off">
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="fullName">Full Name</label>
+                  <input class="form-control" type="text" id="fullName" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="emailAddress">Email Address</label>
+                  <input class="form-control" type="email" id="emailAddress" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="topic">Topic</label>
+                  <select class="form-select" id="topic" required>
+                    <option value="" selected disabled>Choose a topic</option>
+                    <option value="restaurant-suggestion">Restaurant Suggestion</option>
+                    <option value="website-feedback">Website Feedback</option>
+                    <option value="general-question">General Question</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="message">Message</label>
+                  <textarea class="form-control" id="message" rows="5" required></textarea>
+                </div>
+                <div class="col-12 d-flex flex-wrap gap-2">
+                  <button class="btn btn-main rounded-pill px-4" type="submit">Send Message</button>
+                  <button class="btn btn-outline-success rounded-pill px-4" type="reset">Clear Form</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <p class="footer-brand mb-1">Halal Bites Bangkok</p>
+          <p class="mb-0">A Bootstrap Midterm Labtest website project.</p>
+        </div>
+        <ul class="footer-links" aria-label="Footer navigation">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./restaurants.html">Restaurants</a></li>
+          <li><a href="./categories.html">Categories</a></li>
+          <li><a href="./halal-guide.html">Halal Guide</a></li>
+          <li><a href="./about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-1">
+        <p class="mb-0">Created by Hasif Salika</p>
+        <p class="mb-0">&copy; 2026 Halal Bites Bangkok</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./vendor/bootstrap.bundle.min.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+</html>

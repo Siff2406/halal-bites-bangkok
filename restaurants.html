@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- page settings and screen sizing -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f5c45">
+  <title>Halal Restaurants | Halal Bites Bangkok</title>
+
+  <link rel="stylesheet" href="./vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- responsive -->
+  <nav class="navbar navbar-expand-lg sticky-top py-3" data-bs-theme="dark" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Halal Bites Bangkok
+      </a>
+
+      <!-- hamburger -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="./index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="./restaurants.html">Restaurants</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./halal-guide.html">Halal Guide</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./about.html">About</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header text-center">
+      <div class="container">
+        <span class="badge text-bg-success rounded-pill mb-3">Explore Bangkok</span>
+        <h1>Halal Restaurants</h1>
+        <p class="mb-0">Browse halal-friendly dining choices across Bangkok.</p>
+      </div>
+    </header>
+
+    <!-- buttons and grid -->
+    <section class="restaurants-section" aria-label="Restaurant listings">
+      <div class="container">
+        <!-- controlled by js -->
+        <div class="filter-bar" role="group" aria-label="Filter restaurants by category">
+          <button type="button" class="btn btn-outline-success rounded-pill px-4 filter-button active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="btn btn-outline-success rounded-pill px-4 filter-button" data-filter="thai" aria-pressed="false">Thai Food</button>
+          <button type="button" class="btn btn-outline-success rounded-pill px-4 filter-button" data-filter="middle-eastern" aria-pressed="false">Middle Eastern</button>
+          <button type="button" class="btn btn-outline-success rounded-pill px-4 filter-button" data-filter="cafe" aria-pressed="false">Café &amp; Desserts</button>
+          <button type="button" class="btn btn-outline-success rounded-pill px-4 filter-button" data-filter="street-food" aria-pressed="false">Street Food</button>
+        </div>
+        <p class="filter-status" id="filterStatus" aria-live="polite">Showing all 6 restaurants</p>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4 restaurant-item" data-category="thai">
+            <div class="card restaurant-card h-100">
+              <img src="images/restaurant-thai.jpg" class="card-img-top restaurant-image" alt="Thai food at Saffron Thai Kitchen" loading="lazy">
+              <div class="card-body">
+                <span class="badge text-bg-success mb-3">Thai Food</span>
+                <h2 class="h5 card-title">Saffron Thai Kitchen</h2>
+                <p class="restaurant-location mb-2">Sukhumvit, Bangkok</p>
+                <p class="mb-0">Enjoy fragrant Thai curries and comforting local favorites.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 restaurant-item" data-category="middle-eastern">
+            <div class="card restaurant-card h-100">
+              <img src="images/restaurant-grill.jpg" class="card-img-top restaurant-image" alt="Grilled food at Istanbul Grill House" loading="lazy">
+              <div class="card-body">
+                <span class="badge text-bg-success mb-3">Middle Eastern</span>
+                <h2 class="h5 card-title">Istanbul Grill House</h2>
+                <p class="restaurant-location mb-2">Nana, Bangkok</p>
+                <p class="mb-0">Try grilled kebabs, warm flatbreads, and rich Middle Eastern flavors.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 restaurant-item" data-category="cafe">
+            <div class="card restaurant-card h-100">
+              <img src="images/restaurant-cafe.jpg" class="card-img-top restaurant-image" alt="Coffee and desserts at Crescent Café" loading="lazy">
+              <div class="card-body">
+                <span class="badge text-bg-success mb-3">Café &amp; Desserts</span>
+                <h2 class="h5 card-title">Crescent Café</h2>
+                <p class="restaurant-location mb-2">Siam, Bangkok</p>
+                <p class="mb-0">Relax with freshly brewed coffee and a selection of sweet treats.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 restaurant-item" data-category="street-food">
+            <div class="card restaurant-card h-100">
+              <img src="images/restaurant-street.jpg" class="card-img-top restaurant-image" alt="Street food at Bangkok Halal Street" loading="lazy">
+              <div class="card-body">
+                <span class="badge text-bg-success mb-3">Street Food</span>
+                <h2 class="h5 card-title">Bangkok Halal Street</h2>
+                <p class="restaurant-location mb-2">Ramkhamhaeng, Bangkok</p>
+                <p class="mb-0">Explore tasty street snacks and quick bites for a casual meal.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 restaurant-item" data-category="thai">
+            <div class="card restaurant-card h-100">
+              <img src="images/restaurant-rice.jpg" class="card-img-top restaurant-image" alt="Rice and curry at Green Curry House" loading="lazy">
+              <div class="card-body">
+                <span class="badge text-bg-success mb-3">Thai Food</span>
+                <h2 class="h5 card-title">Green Curry House</h2>
+                <p class="restaurant-location mb-2">Pratunam, Bangkok</p>
+                <p class="mb-0">Enjoy a comforting rice meal with fragrant Thai curry.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 restaurant-item" data-category="middle-eastern">
+            <div class="card restaurant-card h-100">
+              <img src="images/restaurant-kebab.jpg" class="card-img-top restaurant-image" alt="Kebabs at Anatolia Kebab" loading="lazy">
+              <div class="card-body">
+                <span class="badge text-bg-success mb-3">Middle Eastern</span>
+                <h2 class="h5 card-title">Anatolia Kebab</h2>
+                <p class="restaurant-location mb-2">Asok, Bangkok</p>
+                <p class="mb-0">Discover savory kebabs served with fresh sides and warm bread.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="empty-state text-center mt-4 d-none" id="noResults">
+          <h2 class="h4">No restaurants in this category yet</h2>
+          <p class="mb-0">Try another category to see more places.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <p class="footer-brand mb-1">Halal Bites Bangkok</p>
+          <p class="mb-0">A Bootstrap Midterm Labtest website project.</p>
+        </div>
+        <ul class="footer-links" aria-label="Footer navigation">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./restaurants.html">Restaurants</a></li>
+          <li><a href="./categories.html">Categories</a></li>
+          <li><a href="./halal-guide.html">Halal Guide</a></li>
+          <li><a href="./about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-1">
+        <p class="mb-0">Created by Hasif Salika</p>
+        <p class="mb-0">&copy; 2026 Halal Bites Bangkok</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./vendor/bootstrap.bundle.min.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+</html>

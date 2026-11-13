@@ -1,0 +1,90 @@
+<%- include('../partials/header') %>
+<main>
+  <header class="page-header text-center">
+    <div class="container">
+      <span class="badge text-bg-success rounded-pill mb-3">Our Story</span>
+      <h1>About Halal Bites Bangkok</h1>
+      <p class="mb-0">A simple guide created to make halal dining in Bangkok easier to explore.</p>
+    </div>
+  </header>
+  <section class="about-section">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-lg-7">
+          <span class="section-kicker">Our purpose</span>
+          <h2>Why we created this website</h2>
+          <p>Halal Bites Bangkok helps visitors discover halal-friendly food around the city. It brings restaurant ideas and food categories together in one easy-to-explore place.</p>
+          <p>We also share basic halal information to help visitors ask useful questions before choosing a meal.</p>
+          <ul class="check-list mb-0">
+            <li>Discover halal-friendly restaurants</li>
+            <li>Explore different food categories</li>
+            <li>Learn basic halal information</li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="card creator-card border-0 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <span class="section-kicker">The creator</span>
+              <h2 class="h4">Created by Hasif Salika</h2>
+              <p class="mb-1">College of Social Communication Innovation</p>
+              <p>Srinakharinwirot University</p>
+              <dl class="creator-meta">
+                <dt>Project type</dt>
+                <dd>Responsive web application</dd>
+                <dt>Technologies</dt>
+                <dd>Node.js, Express, EJS, SQLite, Bootstrap</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contact-section">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-5">
+          <span class="section-kicker">Get in touch</span>
+          <h2>Contact Us</h2>
+          <p>This form is for demonstration only. Messages are not delivered.</p>
+          <div class="demo-note" role="note">Demo form: No information will be sent or stored.</div>
+        </div>
+        <div class="col-12 col-lg-7">
+          <form class="contact-form" id="contactDemoForm" autocomplete="off">
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="fullName">Full Name</label>
+                <input class="form-control" type="text" id="fullName" minlength="2" maxlength="80" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="emailAddress">Email Address</label>
+                <input class="form-control" type="email" id="emailAddress" maxlength="254" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="topic">Topic</label>
+                <select class="form-select" id="topic" required>
+                  <option value="" selected disabled>Choose a topic</option>
+                  <option value="restaurant-suggestion">Restaurant Suggestion</option>
+                  <option value="website-feedback">Website Feedback</option>
+                  <option value="general-question">General Question</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="message">Message</label>
+                <textarea class="form-control" id="message" rows="5" maxlength="1000" required></textarea>
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-2">
+                <button class="btn btn-main rounded-pill px-4" type="submit">Try Demo Form</button>
+                <button class="btn btn-outline-success rounded-pill px-4" type="reset">Clear Form</button>
+              </div>
+              <div class="col-12">
+                <p class="small text-success mb-0" id="contactFormStatus" role="status" hidden>Your fields are valid. This demo did not send or store your message.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

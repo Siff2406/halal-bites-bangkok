@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<main>
+  <header class="page-header text-center">
+    <div class="container">
+      <span class="badge text-bg-success rounded-pill mb-3">Find Your Flavor</span>
+      <h1>Explore Food Categories</h1>
+      <p class="mb-0">Discover different styles of halal-friendly food around Bangkok.</p>
+    </div>
+  </header>
+  <section class="category-detail-section" aria-label="Food categories">
+    <div class="container">
+      <div class="row g-4">
+        <% categories.forEach((category) => { %>
+          <div class="col-12 col-md-6" id="<%= category.slug %>">
+            <article class="card category-detail-card h-100 border-0 rounded-4 shadow-sm">
+              <img src="/images/<%= category.image %>" class="card-img-top category-detail-image" alt="Dishes representing <%= category.name %>">
+              <div class="card-body d-flex flex-column">
+                <span class="section-kicker"><%= category.name %></span>
+                <h2 class="h4 card-title"><%= category.name %></h2>
+                <p><%= category.description %></p>
+                <h3 class="h6 list-label">Popular choices</h3>
+                <ul class="dish-list mb-4">
+                  <% category.popular_choices.forEach((choice) => { %>
+                    <li class="list-group-item"><%= choice %></li>
+                  <% }); %>
+                </ul>
+                <a class="btn btn-main rounded-pill px-4 mt-auto align-self-start" href="/restaurants?category=<%= category.slug %>">Browse restaurants</a>
+              </div>
+            </article>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

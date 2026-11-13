@@ -1,0 +1,96 @@
+<%- include('../partials/header') %>
+<main>
+  <header class="page-header text-center">
+    <div class="container">
+      <span class="badge text-bg-success rounded-pill mb-3">Simple Halal Knowledge</span>
+      <h1>A Simple Guide to Halal Food</h1>
+      <p class="mb-0">Learn the basics and what to ask before choosing a restaurant.</p>
+    </div>
+  </header>
+  <section class="guide-intro">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-lg-6">
+          <span class="section-kicker">The basics</span>
+          <h2>What does halal mean?</h2>
+          <p>Halal means permitted according to Islamic principles. For food, it describes what Muslims may eat and drink.</p>
+          <p class="mb-0">Halal food involves both ingredients and preparation. Check available halal information and ask questions when you are unsure.</p>
+        </div>
+        <div class="col-12 col-lg-6">
+          <img src="/images/halal-guide.jpg" class="guide-image img-fluid rounded-4 shadow" alt="Food illustration accompanying a guide to halal ingredients and preparation">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="guide-faq">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-kicker">Good to know</span>
+        <h2 class="mb-0">Frequently Asked Questions</h2>
+      </div>
+      <div class="accordion" id="halalFaq">
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer1" aria-expanded="true" aria-controls="faqAnswer1">What does halal mean?</button>
+          </h3>
+          <div id="faqAnswer1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#halalFaq">
+            <div class="accordion-body">Halal means permitted according to Islamic principles. In dining, it applies to ingredients, drinks, and food preparation.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer2" aria-expanded="false" aria-controls="faqAnswer2">What types of food are not halal?</button>
+          </h3>
+          <div id="faqAnswer2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#halalFaq">
+            <div class="accordion-body">Pork, pork products, and alcoholic drinks are not halal. Check the source of meat and any added ingredients.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer3" aria-expanded="false" aria-controls="faqAnswer3">How can I identify a halal-friendly restaurant?</button>
+          </h3>
+          <div id="faqAnswer3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#halalFaq">
+            <div class="accordion-body">Check available halal information and menu ingredients. Ask staff about ingredients and preparation if you are unsure.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header" id="faqHeading4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer4" aria-expanded="false" aria-controls="faqAnswer4">Why does food preparation matter?</button>
+          </h3>
+          <div id="faqAnswer4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#halalFaq">
+            <div class="accordion-body">Food can come into contact with non-halal ingredients through shared utensils, cooking oil, or surfaces. Ask how food is handled and prepared.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="guide-tips">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-kicker">Quick checklist</span>
+        <h2 class="mb-0">Before You Eat</h2>
+      </div>
+      <div class="row g-4">
+        <% const tips = [
+          { icon: '📋', step: 1, title: 'Look for Halal Information', text: 'Read the menu and any available halal information before ordering.' },
+          { icon: '💬', step: 2, title: 'Ask the Restaurant Staff', text: 'Ask about meat sources and preparation methods when you are unsure.' },
+          { icon: '🔎', step: 3, title: 'Check the Ingredients', text: 'Check sauces, stocks, and other ingredients as well as the main dish.' }
+        ]; %>
+        <% tips.forEach((tip) => { %>
+          <div class="col-12 col-md-4">
+            <article class="tip-card h-100">
+              <div class="tip-icon mb-3" aria-hidden="true"><%= tip.icon %></div>
+              <p class="tip-step mb-1">Step <%= tip.step %></p>
+              <h3 class="h5"><%= tip.title %></h3>
+              <p class="mb-0"><%= tip.text %></p>
+            </article>
+          </div>
+          <div class="text-center mt-5">
+            <a class="btn rounded-pill px-4 btn-main" href="/restaurants">Explore restaurants</a>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

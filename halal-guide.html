@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- page settings and screen sizing -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f5c45">
+  <title>Halal Guide | Halal Bites Bangkok</title>
+
+  <link rel="stylesheet" href="./vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- responsive -->
+  <nav class="navbar navbar-expand-lg sticky-top py-3" data-bs-theme="dark" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Halal Bites Bangkok
+      </a>
+
+      <!-- hamburger -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="./index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./restaurants.html">Restaurants</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="./halal-guide.html">Halal Guide</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./about.html">About</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header text-center">
+      <div class="container">
+        <span class="badge text-bg-success rounded-pill mb-3">Simple Halal Knowledge</span>
+        <h1>A Simple Guide to Halal Food</h1>
+        <p class="mb-0">Learn the basic meaning of halal and what to check before choosing a restaurant.</p>
+      </div>
+    </header>
+
+    <section class="guide-intro">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-12 col-lg-6">
+            <span class="section-kicker">The basics</span>
+            <h2>What Does Halal Mean?</h2>
+            <p>Halal means permitted according to Islamic principles. For food, it describes what Muslims may eat and drink.</p>
+            <p class="mb-0">Halal food involves both the ingredients and how a meal is prepared. Checking available halal information and asking questions can help you choose where to eat.</p>
+          </div>
+          <div class="col-12 col-lg-6">
+            <img src="images/halal-guide.jpg" class="guide-image img-fluid rounded-4 shadow" alt="Food illustration accompanying a guide to halal ingredients and preparation">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap handles opening and closing -->
+    <section class="guide-faq">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-kicker">Good to know</span>
+          <h2 class="mb-0">Frequently Asked Questions</h2>
+        </div>
+        <div class="accordion" id="halalFaq">
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading1">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer1" aria-expanded="true" aria-controls="faqAnswer1">
+                What does halal mean?
+              </button>
+            </h3>
+            <div id="faqAnswer1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#halalFaq">
+              <div class="accordion-body">Halal means permitted according to Islamic principles. In dining, it applies to ingredients, drinks, and food preparation.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer2" aria-expanded="false" aria-controls="faqAnswer2">
+                What types of food are not halal?
+              </button>
+            </h3>
+            <div id="faqAnswer2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#halalFaq">
+              <div class="accordion-body">Pork, pork products, and alcoholic drinks are not halal. Meat must also meet halal requirements, so check its source and any added ingredients.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer3" aria-expanded="false" aria-controls="faqAnswer3">
+                How can I identify a halal-friendly restaurant?
+              </button>
+            </h3>
+            <div id="faqAnswer3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#halalFaq">
+              <div class="accordion-body">Check the available halal information and menu ingredients. Ask restaurant staff about the food and preparation when you are unsure.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer4" aria-expanded="false" aria-controls="faqAnswer4">
+                Why does food preparation matter?
+              </button>
+            </h3>
+            <div id="faqAnswer4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#halalFaq">
+              <div class="accordion-body">Food can come into contact with non-halal ingredients through shared utensils, cooking oil, or surfaces. Ask staff how food is handled and prepared.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-tips">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-kicker">Quick checklist</span>
+          <h2 class="mb-0">Before You Eat</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <div class="tip-card h-100">
+              <div class="tip-icon mb-3" aria-hidden="true">📋</div>
+              <p class="tip-step mb-1">Step 1</p>
+              <h3 class="h5">Look for Halal Information</h3>
+              <p class="mb-0">Read the menu and any available halal information before ordering.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="tip-card h-100">
+              <div class="tip-icon mb-3" aria-hidden="true">💬</div>
+              <p class="tip-step mb-1">Step 2</p>
+              <h3 class="h5">Ask the Restaurant Staff</h3>
+              <p class="mb-0">Ask about meat sources and preparation methods when you are unsure.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="tip-card h-100">
+              <div class="tip-icon mb-3" aria-hidden="true">🔎</div>
+              <p class="tip-step mb-1">Step 3</p>
+              <h3 class="h5">Check the Ingredients</h3>
+              <p class="mb-0">Check sauces, stocks, and other ingredients as well as the main dish.</p>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-5">
+          <a class="btn rounded-pill px-4 btn-main" href="./restaurants.html">Explore Restaurants</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <p class="footer-brand mb-1">Halal Bites Bangkok</p>
+          <p class="mb-0">A Bootstrap Midterm Labtest website project.</p>
+        </div>
+        <ul class="footer-links" aria-label="Footer navigation">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./restaurants.html">Restaurants</a></li>
+          <li><a href="./categories.html">Categories</a></li>
+          <li><a href="./halal-guide.html">Halal Guide</a></li>
+          <li><a href="./about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-1">
+        <p class="mb-0">Created by Hasif Salika</p>
+        <p class="mb-0">&copy; 2026 Halal Bites Bangkok</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./vendor/bootstrap.bundle.min.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+</html>
