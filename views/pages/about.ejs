@@ -40,45 +40,48 @@
       </div>
     </div>
   </section>
-  <section class="contact-section">
+  <section class="contact-section" id="contact">
     <div class="container">
       <div class="row g-4 g-lg-5">
         <div class="col-12 col-lg-5">
           <span class="section-kicker">Get in touch</span>
           <h2>Contact Us</h2>
-          <p>This form is for demonstration only. Messages are not delivered.</p>
-          <div class="demo-note" role="note">Demo form: No information will be sent or stored.</div>
+          <p>Suggest a restaurant, report outdated details, or ask a question. We read every message and reply by email.</p>
         </div>
         <div class="col-12 col-lg-7">
-          <form class="contact-form" id="contactDemoForm" autocomplete="off">
+          <% if (contactErrors.length) { %>
+            <div class="alert alert-danger" role="alert">
+              <ul class="mb-0">
+                <% contactErrors.forEach((error) => { %><li><%= error %></li><% }); %>
+              </ul>
+            </div>
+          <% } %>
+          <form class="contact-form" action="/contact" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <div class="row g-3">
               <div class="col-12 col-md-6">
                 <label class="form-label" for="fullName">Full Name</label>
-                <input class="form-control" type="text" id="fullName" minlength="2" maxlength="80" required>
+                <input class="form-control" type="text" id="fullName" name="name" value="<%= contactValues.name || (currentUser ? currentUser.name : '') %>" autocomplete="name" minlength="2" maxlength="80" required>
               </div>
               <div class="col-12 col-md-6">
                 <label class="form-label" for="emailAddress">Email Address</label>
-                <input class="form-control" type="email" id="emailAddress" maxlength="254" required>
+                <input class="form-control" type="email" id="emailAddress" name="email" value="<%= contactValues.email || (currentUser ? currentUser.email : '') %>" autocomplete="email" maxlength="254" required>
               </div>
               <div class="col-12">
                 <label class="form-label" for="topic">Topic</label>
-                <select class="form-select" id="topic" required>
-                  <option value="" selected disabled>Choose a topic</option>
-                  <option value="restaurant-suggestion">Restaurant Suggestion</option>
-                  <option value="website-feedback">Website Feedback</option>
-                  <option value="general-question">General Question</option>
+                <select class="form-select" id="topic" name="topic" required>
+                  <option value="" <%= contactValues.topic ? '' : 'selected' %> disabled>Choose a topic</option>
+                  <% Object.entries(contactTopics).forEach(([value, label]) => { %>
+                    <option value="<%= value %>" <%= contactValues.topic === value ? 'selected' : '' %>><%= label %></option>
+                  <% }); %>
                 </select>
               </div>
               <div class="col-12">
                 <label class="form-label" for="message">Message</label>
-                <textarea class="form-control" id="message" rows="5" maxlength="1000" required></textarea>
-              </div>
-              <div class="col-12 d-flex flex-wrap gap-2">
-                <button class="btn btn-main rounded-pill px-4" type="submit">Try Demo Form</button>
-                <button class="btn btn-outline-success rounded-pill px-4" type="reset">Clear Form</button>
+                <textarea class="form-control" id="message" name="message" rows="5" minlength="10" maxlength="1000" required><%= contactValues.message || '' %></textarea>
               </div>
               <div class="col-12">
-                <p class="small text-success mb-0" id="contactFormStatus" role="status" hidden>Your fields are valid. This demo did not send or store your message.</p>
+                <button class="btn btn-main rounded-pill px-4" type="submit">Send message</button>
               </div>
             </div>
           </form>

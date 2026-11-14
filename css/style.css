@@ -1,27 +1,30 @@
 /* สีและค่าหลักของทั้งเว็บ */
 :root {
-  --green-900: #143d2e;
-  --green-800: #1f5c45;
-  --green-600: #2f7a5d;
-  --green-100: #e3efe8;
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #efede6;
+  --ink: #12201a;
+  --muted: #5d6b64;
+  --line: rgba(18, 32, 26, 0.1);
+  --green: #17624a;
+  --green-dark: #0f3d2e;
+  --green-soft: #e2f1ea;
   --gold: #e3ad3b;
-  --gold-600: #c98f1c;
-  --cream: #fff8e8;
-  --cream-200: #f6ecd4;
-  --ink: #33261d;
-  --muted: #75655a;
-  --line: rgba(73, 55, 43, 0.12);
-  --radius: 20px;
-  --shadow-sm: 0 2px 10px rgba(73, 55, 43, 0.06);
-  --shadow-md: 0 14px 34px rgba(73, 55, 43, 0.14);
-  --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --gold-soft: #fbf1d6;
+  --gold-ink: #8a5f0a;
+  --radius: 24px;
+  --radius-sm: 14px;
+  --shadow-sm: 0 1px 2px rgba(18, 32, 26, 0.05);
+  --shadow-md: 0 18px 40px -12px rgba(18, 32, 26, 0.18);
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
 
   /* ปรับสี Bootstrap ให้เข้ากับธีม */
-  --bs-body-bg: var(--cream);
+  --bs-body-bg: var(--bg);
   --bs-body-color: var(--ink);
-  --bs-success-rgb: 31, 92, 69;
-  --bs-link-color-rgb: 31, 92, 69;
-  --bs-link-hover-color-rgb: 20, 61, 46;
+  --bs-success-rgb: 23, 98, 74;
+  --bs-link-color-rgb: 23, 98, 74;
+  --bs-link-hover-color-rgb: 15, 61, 46;
+  --bs-secondary-color: var(--muted);
 }
 
 /* Fonts, main color */
@@ -30,13 +33,14 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.7;
-  background-color: var(--cream);
+  font-family: var(--font);
+  line-height: 1.65;
+  background-color: var(--bg);
   color: var(--ink);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
 
 main {
@@ -45,30 +49,34 @@ main {
 
 h1,
 h2,
-.h2,
-.section-title {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: clamp(2.1rem, 4vw + 1rem, 3.25rem);
-}
-
-h2,
-.h2 {
-  font-size: clamp(1.6rem, 2vw + 1rem, 2.25rem);
-  color: var(--green-800);
-}
-
 h3,
+.h2,
+.h3,
 .h4,
 .h5,
 .h6 {
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4vw + 1rem, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+h2,
+.h2 {
+  font-size: clamp(1.7rem, 2vw + 1rem, 2.4rem);
+  letter-spacing: -0.03em;
+}
+
+.text-muted {
+  color: var(--muted) !important;
 }
 
 :focus-visible {
@@ -78,17 +86,28 @@ h3,
 
 /* หัวข้อเล็กเหนือหัวข้อหลัก */
 .section-kicker {
-  display: inline-block;
-  margin-bottom: 8px;
-  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--green);
+}
+
+.section-kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--gold);
 }
 
 .section-intro {
   max-width: 560px;
+  font-size: 1.05rem;
   color: var(--muted);
 }
 
@@ -98,62 +117,118 @@ h3,
   margin-right: auto;
 }
 
-/* navbar */
+/* navbar แบบกระจกฝ้า */
 .navbar {
-  background-color: var(--green-800);
-  border-bottom: 1px solid rgba(255, 248, 232, 0.12);
+  background-color: rgba(247, 246, 242, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none !important;
 }
 
 .navbar .navbar-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-heading);
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--cream);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
-/* โลโก้พระจันทร์เสี้ยวสีทอง */
+/* โลโก้: พระจันทร์เสี้ยวสีทองบนพื้นเขียว */
 .brand-mark {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  box-shadow: inset 8px -3px 0 0 var(--gold);
-  transform: rotate(-20deg);
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background-color: var(--green);
   flex-shrink: 0;
 }
 
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  box-shadow: inset 6px -2px 0 0 var(--gold);
+  transform: rotate(-20deg);
+}
+
 .navbar .nav-link {
-  padding: 8px 16px;
+  padding: 8px 14px;
   border-radius: 999px;
+  font-size: 0.95rem;
   font-weight: 500;
-  color: rgba(255, 248, 232, 0.85);
+  color: var(--muted);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* current / hover / focus เป็นสีทอง */
 .navbar .nav-link:hover,
 .navbar .nav-link:focus-visible,
 .navbar .navbar-brand:hover,
 .navbar .navbar-brand:focus-visible {
-  color: var(--gold);
+  color: var(--ink);
 }
 
 .navbar .nav-link.active {
-  color: var(--gold);
-  background-color: rgba(255, 248, 232, 0.1);
+  color: var(--ink);
+  font-weight: 600;
+  background-color: rgba(18, 32, 26, 0.07);
 }
 
+/* จำนวนร้านที่บันทึกไว้ */
+.nav-count {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  background-color: var(--green);
+  color: #ffffff;
+}
+
+/* ชื่อผู้ใช้พร้อมวงกลมตัวอักษรแรก */
+.nav-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.nav-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+  background-color: var(--gold-soft);
+  color: var(--gold-ink);
+}
+
+/* ไอคอน hamburger สีเข้ม ใช้ได้ทั้งหน้า EJS และหน้าต้นแบบ */
 .navbar-toggler {
   padding: 8px 10px;
-  border-color: rgba(255, 248, 232, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2312201a' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 
 /* เมนูมือถือ */
 @media (max-width: 991.98px) {
   .navbar-collapse {
-    padding-top: 12px;
+    padding: 12px 0 4px;
   }
 
   .navbar-nav {
@@ -168,113 +243,106 @@ h3,
 /* ปุ่ม */
 .btn {
   font-weight: 600;
-  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn:active {
   transform: scale(0.97);
 }
 
-.btn.rounded-pill {
-  padding-top: 10px;
-  padding-bottom: 10px;
+.btn.rounded-pill:not(.btn-sm) {
+  padding-top: 11px;
+  padding-bottom: 11px;
 }
 
-/* ปุ่มหลักสีทอง */
+/* ปุ่มหลักสีเขียวเข้ม */
 .btn-main {
-  background-color: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--green);
+  --bs-btn-border-color: var(--green);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--green-dark);
+  --bs-btn-hover-border-color: var(--green-dark);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--green-dark);
+  --bs-btn-active-border-color: var(--green-dark);
+  --bs-btn-focus-shadow-rgb: 23, 98, 74;
+  box-shadow: 0 8px 20px -8px rgba(23, 98, 74, 0.6);
 }
 
-/* ปุ่มสีเขียวเมื่อชี้เมาส์หรือโฟกัส */
-.btn-main:hover,
-.btn-main:focus-visible {
-  background-color: var(--green-800);
-  border-color: var(--green-800);
-  color: var(--cream);
+.btn-main:hover {
+  box-shadow: 0 10px 24px -8px rgba(23, 98, 74, 0.7);
 }
 
+/* ปุ่มรองพื้นขาวขอบบาง */
 .btn-outline-success {
-  --bs-btn-color: var(--green-800);
-  --bs-btn-border-color: var(--green-800);
-  --bs-btn-hover-bg: var(--green-800);
-  --bs-btn-hover-border-color: var(--green-800);
-  --bs-btn-hover-color: var(--cream);
-  --bs-btn-active-bg: var(--green-800);
-  --bs-btn-active-border-color: var(--green-800);
-  --bs-btn-active-color: var(--cream);
-  --bs-btn-focus-shadow-rgb: 31, 92, 69;
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: var(--surface);
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--surface);
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-border-color: var(--ink);
+  --bs-btn-focus-shadow-rgb: 18, 32, 26;
 }
 
 /* ป้ายหมวดหมู่ */
 .badge.text-bg-success {
   padding: 6px 12px;
   border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  background-color: var(--green-100) !important;
-  color: var(--green-800) !important;
+  letter-spacing: 0.01em;
+  background-color: var(--green-soft) !important;
+  color: var(--green-dark) !important;
 }
 
-/* พื้นเขียวของ Hero และหัวหน้า */
+/* พื้นไล่สีอ่อนของ Hero และหัวหน้า */
 .hero-section,
-.page-header {
+.page-header,
+.auth-section {
   position: relative;
-  overflow: hidden;
-  background-color: var(--green-800);
   background-image:
-    radial-gradient(circle at 88% 0%, rgba(227, 173, 59, 0.22), transparent 42%),
-    radial-gradient(circle at 0% 100%, rgba(20, 61, 46, 0.9), transparent 55%);
-  color: var(--cream);
+    radial-gradient(55% 75% at 90% 0%, rgba(227, 173, 59, 0.2), transparent 65%),
+    radial-gradient(50% 70% at 0% 0%, rgba(23, 98, 74, 0.13), transparent 65%);
 }
 
 .hero-section .badge.text-bg-success,
-.page-header .badge.text-bg-success {
-  background-color: rgba(227, 173, 59, 0.16) !important;
-  color: var(--gold) !important;
-  border: 1px solid rgba(227, 173, 59, 0.45);
+.page-header .badge.text-bg-success,
+.auth-card .badge.text-bg-success {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--shadow-sm);
 }
 
 /* Hero: ระยะห่างและสี */
 .hero-section {
-  padding: clamp(48px, 8vw, 96px) 0;
+  padding: clamp(48px, 8vw, 104px) 0 clamp(48px, 7vw, 88px);
 }
 
 .hero-title {
-  max-width: 560px;
-  font-size: clamp(2.4rem, 5vw + 1rem, 4rem);
-  color: var(--cream);
-  margin-bottom: 16px;
+  max-width: 600px;
+  font-size: clamp(2.6rem, 5vw + 1rem, 4.4rem);
+  margin-bottom: 20px;
 }
 
+/* คำเน้นสีเขียวพร้อมแถบทองด้านล่าง */
 .hero-title em {
-  font-style: italic;
-  color: var(--gold);
+  font-style: normal;
+  color: var(--green);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image: linear-gradient(transparent 68%, rgba(227, 173, 59, 0.45) 68%, rgba(227, 173, 59, 0.45) 92%, transparent 92%);
 }
 
 .hero-text {
-  max-width: 480px;
-  font-size: 1.1rem;
-  color: rgba(255, 248, 232, 0.85);
-}
-
-.hero-section .btn-main:hover,
-.hero-section .btn-main:focus-visible {
-  background-color: var(--cream);
-  border-color: var(--cream);
-  color: var(--green-900);
-}
-
-.hero-section .btn-outline-success {
-  --bs-btn-color: var(--cream);
-  --bs-btn-border-color: rgba(255, 248, 232, 0.55);
-  --bs-btn-hover-bg: var(--cream);
-  --bs-btn-hover-border-color: var(--cream);
-  --bs-btn-hover-color: var(--green-900);
-  --bs-btn-active-bg: var(--cream);
-  --bs-btn-active-border-color: var(--cream);
-  --bs-btn-active-color: var(--green-900);
+  max-width: 500px;
+  font-size: 1.15rem;
+  color: var(--muted);
 }
 
 .hero-media {
@@ -287,6 +355,8 @@ h3,
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 32px !important;
+  box-shadow: var(--shadow-md) !important;
 }
 
 /* การ์ดตัวเลขลอยบนรูป Hero */
@@ -295,20 +365,23 @@ h3,
   left: 16px;
   bottom: 16px;
   display: flex;
-  gap: 20px;
-  padding: 12px 20px;
-  border-radius: 16px;
-  background-color: var(--cream);
-  color: var(--ink);
+  gap: 24px;
+  padding: 14px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   box-shadow: var(--shadow-md);
 }
 
 .hero-stats strong {
   display: block;
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   line-height: 1.1;
-  color: var(--green-800);
+  color: var(--green);
 }
 
 .hero-stats span {
@@ -319,31 +392,30 @@ h3,
 @media (min-width: 992px) {
   .hero-stats {
     left: -24px;
-    bottom: 24px;
+    bottom: 28px;
   }
 }
 
 /* หัวของหน้าย่อย */
 .page-header {
-  padding: clamp(40px, 6vw, 72px) 0;
-}
-
-.page-header h1 {
-  color: var(--cream);
+  padding: clamp(40px, 6vw, 80px) 0 clamp(24px, 3vw, 40px);
 }
 
 .page-header p {
   max-width: 560px;
+  font-size: 1.08rem;
+  color: var(--muted);
+}
+
+.page-header.text-center p {
   margin-left: auto;
   margin-right: auto;
-  color: rgba(255, 248, 232, 0.85);
 }
 
 /* ระยะห่างของแต่ละ section */
 .categories-section,
 .featured-section,
 .why-section,
-.restaurants-section,
 .category-detail-section,
 .guide-intro,
 .guide-faq,
@@ -354,12 +426,18 @@ h3,
   padding: clamp(48px, 7vw, 88px) 0;
 }
 
-.featured-section,
-.guide-faq {
-  background-color: var(--cream-200);
+.restaurants-section,
+.restaurant-detail-section {
+  padding: clamp(24px, 3vw, 40px) 0 clamp(48px, 7vw, 88px);
 }
 
-/* การ์ดทุกแบบใช้พื้นและเงาเดียวกัน */
+.featured-section,
+.guide-faq,
+.contact-section {
+  background-color: var(--surface-2);
+}
+
+/* การ์ดทุกแบบใช้พื้นและขอบเดียวกัน */
 .category-card,
 .restaurant-card,
 .category-detail-card,
@@ -367,8 +445,10 @@ h3,
 .tip-card,
 .creator-card,
 .contact-form,
-.auth-card {
-  background-color: #ffffff;
+.auth-card,
+.detail-card,
+.directory-search {
+  background-color: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line) !important;
   border-radius: var(--radius) !important;
@@ -379,8 +459,7 @@ h3,
 .restaurant-card,
 .category-detail-card {
   position: relative;
-  overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 /* ชี้เมาส์แล้วการ์ดยกขึ้น */
@@ -388,6 +467,7 @@ h3,
 .restaurant-card:hover,
 .category-detail-card:hover {
   transform: translateY(-4px);
+  border-color: rgba(18, 32, 26, 0.2) !important;
   box-shadow: var(--shadow-md) !important;
 }
 
@@ -395,23 +475,47 @@ h3,
 .restaurant-card p,
 .category-detail-card p,
 .benefit-item p,
-.tip-card p {
+.tip-card p,
+.detail-card p {
   color: var(--muted);
 }
 
-/* ไอคอนในกรอบมนสีทองอ่อน */
+/* การ์ดหมวดหน้าแรก: แต่ละใบมีสีพื้นอ่อนต่างกัน */
+.category-card {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background-color: var(--green-soft);
+}
+
+.col-12:nth-child(2) > .category-card {
+  background-color: var(--gold-soft);
+}
+
+.col-12:nth-child(3) > .category-card {
+  background-color: #f3e9e1;
+}
+
+.col-12:nth-child(4) > .category-card {
+  background-color: #e6ecf3;
+}
+
+/* ไอคอนในกรอบมน */
 .category-icon,
 .tip-icon,
 .benefit-icon {
   width: 56px;
   height: 56px;
   font-size: 28px;
-  border-radius: 16px;
-  background-color: rgba(227, 173, 59, 0.2);
+  border-radius: 18px;
+  background-color: var(--surface-2);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.category-icon {
+  background-color: rgba(255, 255, 255, 0.75);
 }
 
 /* ลิงก์แบบมีลูกศร */
@@ -419,8 +523,8 @@ h3,
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 700;
-  color: var(--green-800);
+  font-weight: 600;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -431,49 +535,74 @@ h3,
   transition: transform 0.2s ease;
 }
 
+.card-link:hover {
+  color: var(--green);
+}
+
 .card-link:hover::before,
-.category-card:hover .card-link::before,
-.restaurant-card:hover .card-link::before {
+.category-card:hover .card-link::before {
   transform: translateX(4px);
 }
 
-/* รูปร้านขนาดเท่ากัน */
+/* รูปอยู่ในกรอบมนด้านในการ์ด */
+.restaurant-card,
+.category-detail-card {
+  padding: 8px;
+}
+
+.restaurant-media {
+  position: relative;
+}
+
 .restaurant-image,
 .category-detail-image {
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  border-radius: 18px !important;
 }
 
 .category-detail-image {
   aspect-ratio: 16 / 9;
 }
 
-.restaurant-card:hover .restaurant-image,
-.category-detail-card:hover .category-detail-image {
-  transform: scale(1.04);
+/* ป้ายลอยบนรูปร้าน */
+.restaurant-media .badge.text-bg-success,
+.restaurant-media .saved-status-badge {
+  position: absolute;
+  top: 12px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+}
+
+.restaurant-media .badge.text-bg-success {
+  left: 12px;
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  color: var(--ink) !important;
+}
+
+.restaurant-media .saved-status-badge {
+  right: 12px;
 }
 
 .restaurant-card .card-body,
 .category-detail-card .card-body {
   position: relative;
-  padding: 24px;
-  background-color: #ffffff;
+  padding: 20px 16px 16px;
 }
 
 .restaurant-card .card-title,
 .category-detail-card .card-title {
-  font-family: var(--font-heading);
-  color: var(--green-900);
+  letter-spacing: -0.02em;
 }
 
 /* ที่ตั้งร้านพร้อมหมุด */
 .restaurant-location {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--green-600) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted) !important;
 }
 
 .restaurant-location::before {
@@ -495,11 +624,16 @@ h3,
   display: none;
 }
 
-.filter-button {
+.filter-bar .btn {
   flex-shrink: 0;
-  font-weight: 600;
-  background-color: #ffffff;
-  --bs-btn-border-color: var(--line);
+  padding: 8px 18px !important;
+  font-size: 0.92rem;
+}
+
+.filter-bar .active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
 }
 
 @media (min-width: 768px) {
@@ -512,7 +646,7 @@ h3,
 
 .filter-status {
   margin-bottom: 24px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
@@ -523,23 +657,106 @@ h3,
 }
 
 .empty-state {
-  padding: 48px 24px;
-  border: 2px dashed var(--line);
+  padding: 56px 24px;
+  border: 1.5px dashed rgba(18, 32, 26, 0.2);
   border-radius: var(--radius);
+  background-color: var(--surface);
 }
 
+/* คำเตือนให้ตรวจสอบกับร้าน */
 .halal-note {
-  padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 0.9rem;
-  background-color: var(--cream);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  background-color: var(--gold-soft);
+  color: #4d3a0c;
 }
 
+/* ช่องค้นหา */
 .directory-search {
-  padding: 20px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 16px;
+}
+
+.restaurant-detail-image {
+  width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.detail-card {
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.detail-card hr {
+  margin: 24px 0;
+  border-color: var(--line);
+  opacity: 1;
+}
+
+.detail-back-link {
+  display: inline-flex;
+  padding: 6px 14px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background-color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.detail-back-link:hover,
+.detail-back-link:focus-visible {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* สถานะในรายการของสมาชิก */
+.saved-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--green);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.saved-status-badge::before {
+  content: "✓";
+}
+
+.member-note {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  background-color: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.saved-restaurant-form {
+  position: relative;
+  z-index: 2;
+}
+
+.restaurant-card .saved-restaurant-form {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.saved-restaurant-form textarea {
+  resize: vertical;
 }
 
 /* เมนูยอดนิยมแบบป้ายเล็ก */
@@ -553,15 +770,15 @@ h3,
 
 .dish-list li {
   padding: 6px 14px;
+  border: 0;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  background-color: var(--cream);
-  border: 1px solid var(--line);
+  background-color: var(--surface-2);
 }
 
 .list-label {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -569,64 +786,83 @@ h3,
 
 .benefit-item,
 .tip-card {
-  padding: 24px;
+  padding: 28px;
 }
 
 /* ลำดับขั้นของคำแนะนำ */
 .tip-step {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--green) !important;
 }
 
 /* แถบชวนอ่านคู่มือ */
 .cta-band {
-  padding: clamp(28px, 5vw, 48px);
-  border-radius: 28px;
-  background-color: var(--green-800);
-  background-image: radial-gradient(circle at 100% 0%, rgba(227, 173, 59, 0.25), transparent 50%);
-  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: 32px;
+  background-color: var(--green-dark);
+  background-image:
+    radial-gradient(45% 90% at 100% 0%, rgba(227, 173, 59, 0.35), transparent 70%),
+    radial-gradient(40% 80% at 0% 100%, rgba(23, 98, 74, 0.9), transparent 70%);
+  color: #ffffff;
 }
 
 .cta-band h2 {
-  color: var(--cream);
+  color: #ffffff;
 }
 
 .cta-band p {
-  color: rgba(255, 248, 232, 0.85);
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.cta-band .btn-main:hover,
-.cta-band .btn-main:focus-visible {
-  background-color: var(--cream);
-  border-color: var(--cream);
-  color: var(--green-900);
+.cta-band .section-kicker {
+  color: var(--gold);
+}
+
+.cta-band .btn-main {
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: #ffffff;
+  --bs-btn-border-color: #ffffff;
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--gold);
+  --bs-btn-hover-border-color: var(--gold);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: var(--gold);
+  --bs-btn-active-border-color: var(--gold);
+  box-shadow: none;
 }
 
 .guide-image {
   width: 100%;
   height: auto;
+  border-radius: 28px !important;
+  box-shadow: var(--shadow-md) !important;
 }
 
 .guide-intro p,
-.about-section p {
+.about-section p,
+.contact-section p {
   color: var(--muted);
 }
 
 /* คำถามที่พบบ่อย */
 .accordion {
-  --bs-accordion-bg: #ffffff;
+  --bs-accordion-bg: var(--surface);
   --bs-accordion-color: var(--ink);
   --bs-accordion-border-color: var(--line);
-  --bs-accordion-border-radius: 16px;
-  --bs-accordion-inner-border-radius: 15px;
+  --bs-accordion-border-radius: 18px;
+  --bs-accordion-inner-border-radius: 17px;
   --bs-accordion-btn-color: var(--ink);
-  --bs-accordion-btn-padding-y: 18px;
-  --bs-accordion-active-bg: #ffffff;
-  --bs-accordion-active-color: var(--green-800);
-  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(31, 92, 69, 0.18);
+  --bs-accordion-btn-padding-y: 20px;
+  --bs-accordion-btn-padding-x: 24px;
+  --bs-accordion-body-padding-x: 24px;
+  --bs-accordion-active-bg: var(--surface);
+  --bs-accordion-active-color: var(--green);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(23, 98, 74, 0.18);
   max-width: 800px;
   margin: 0 auto;
 }
@@ -634,7 +870,7 @@ h3,
 .accordion-item {
   margin-bottom: 12px;
   border: 1px solid var(--line) !important;
-  border-radius: 16px !important;
+  border-radius: 18px !important;
   overflow: hidden;
 }
 
@@ -659,36 +895,34 @@ h3,
 
 .check-list li {
   position: relative;
-  padding-left: 32px;
-  margin-bottom: 8px;
+  padding-left: 34px;
+  margin-bottom: 10px;
 }
 
 .check-list li::before {
   content: "✓";
   position: absolute;
   left: 0;
-  top: 3px;
-  width: 22px;
-  height: 22px;
+  top: 2px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   font-size: 0.8rem;
   font-weight: 700;
-  line-height: 22px;
+  line-height: 24px;
   text-align: center;
-  background-color: var(--green-100);
-  color: var(--green-800);
-}
-
-.creator-card {
-  border-top: 4px solid var(--gold) !important;
+  background-color: var(--green);
+  color: #ffffff;
 }
 
 .creator-meta {
   margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
 .creator-meta dt {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -696,78 +930,88 @@ h3,
 
 .creator-meta dd {
   margin-bottom: 12px;
+  font-weight: 500;
 }
 
 .creator-meta dd:last-child {
   margin-bottom: 0;
 }
 
-.contact-section {
-  background-color: var(--cream-200);
-}
-
 /* แบบฟอร์ม */
 .contact-form,
 .auth-card {
-  padding: clamp(20px, 4vw, 32px);
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.auth-card {
+  box-shadow: var(--shadow-md) !important;
 }
 
 .form-label {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
 .form-control,
 .form-select {
-  padding: 10px 14px;
-  background-color: #ffffff;
+  padding: 11px 14px;
+  background-color: var(--bg);
   border-color: var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
 }
 
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--green-600);
-  box-shadow: 0 0 0 0.25rem rgba(31, 92, 69, 0.18);
+  background-color: var(--surface);
+  border-color: var(--green);
+  box-shadow: 0 0 0 0.25rem rgba(23, 98, 74, 0.15);
+}
+
+.form-control::placeholder {
+  color: #94a09a;
+}
+
+.alert {
+  border: 0;
+  border-radius: var(--radius-sm);
 }
 
 .demo-note {
   padding: 12px 16px;
-  border-left: 4px solid var(--gold);
-  border-radius: 8px;
-  font-size: 0.92rem;
-  background-color: rgba(227, 173, 59, 0.16);
-  color: var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  background-color: var(--gold-soft);
+  color: #4d3a0c;
 }
 
 /* footer */
 .site-footer {
-  padding: 40px 0 32px;
-  background-color: var(--green-900);
-  color: rgba(255, 248, 232, 0.8);
-  border-top: 3px solid var(--gold);
+  padding: 48px 0 32px;
+  background-color: var(--ink);
+  color: rgba(255, 255, 255, 0.65);
   font-size: 0.95rem;
 }
 
 .site-footer .fw-bold,
 .footer-brand {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--cream);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 8px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .footer-links a {
-  color: rgba(255, 248, 232, 0.8);
+  color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
 }
 
@@ -777,10 +1021,10 @@ h3,
 }
 
 .footer-bottom {
-  margin-top: 24px;
+  margin-top: 28px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 248, 232, 0.14);
-  font-size: 0.88rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
 }
 
 /* ปิดการเคลื่อนไหวสำหรับผู้ที่ตั้งค่าลดแอนิเมชัน */
@@ -791,4 +1035,260 @@ h3,
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* สมุดบันทึก: แยกสีสถานะ "อยากไป" กับ "ไปมาแล้ว" */
+.restaurant-card.is-want {
+  border-top: 4px solid var(--gold) !important;
+}
+
+.restaurant-card.is-visited {
+  border-top: 4px solid var(--green) !important;
+}
+
+.saved-status-badge.is-want {
+  background-color: var(--gold);
+  color: var(--ink);
+}
+
+.saved-status-badge.is-want::before {
+  content: "♡";
+}
+
+/* รายละเอียดที่สมาชิกจดไว้ */
+.journal-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.journal-stars {
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.journal-stars-off {
+  color: rgba(18, 32, 26, 0.15);
+}
+
+.journal-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background-color: var(--surface-2);
+}
+
+/* ฟอร์มแก้ไขพับเก็บได้ในการ์ด */
+.entry-editor {
+  position: relative;
+  z-index: 2;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.entry-editor summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.entry-editor[open] summary {
+  margin-bottom: 16px;
+}
+
+.entry-editor .saved-restaurant-form {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Halal Food Passport: สถิติส่วนตัว */
+.passport {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--radius);
+  background-color: var(--green-dark);
+  background-image: radial-gradient(45% 120% at 100% 0%, rgba(227, 173, 59, 0.3), transparent 70%);
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .passport {
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+.passport .section-kicker {
+  color: var(--gold);
+}
+
+.passport-number {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.passport-number strong,
+.passport-stat strong {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.passport .progress {
+  height: 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.passport .progress-bar {
+  border-radius: 999px;
+  background-color: var(--gold);
+}
+
+.passport-stat span {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.passport-stat strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+/* วันนี้กินอะไรดี */
+.random-picker {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.random-result {
+  display: grid;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.random-result[hidden] {
+  display: none;
+}
+
+@media (min-width: 576px) {
+  .random-result {
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+  }
+}
+
+.random-image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* ตัวสุ่มหน้าแรกไม่มีสถานะ จึงซ่อนป้าย */
+.saved-status-badge[hidden] {
+  display: none;
+}
+
+/* Simpler cards and journal form */
+.halal-flag {
+  color: var(--gold-ink);
+  font-size: .85rem;
+}
+
+.halal-flag::before {
+  content: "⚠ ";
+}
+
+.in-list-chip {
+  background: var(--green-soft);
+  border-radius: 999px;
+  color: var(--green-dark);
+  font-size: .85rem;
+  font-weight: 600;
+  padding: .3rem .8rem;
+  text-decoration: none;
+}
+
+.journal-step {
+  margin-bottom: 1.25rem;
+}
+
+.journal-step legend {
+  float: none;
+  font-size: 1rem;
+}
+
+.journal-step[hidden] {
+  display: none;
+}
+
+.status-toggle {
+  display: grid;
+  gap: .5rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.status-toggle .btn {
+  border-radius: var(--radius);
+  padding: .65rem .5rem;
+}
+
+.star-input {
+  display: inline-flex;
+  flex-direction: row-reverse;
+}
+
+.star-input input {
+  opacity: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.star-input label {
+  color: var(--line);
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+  padding: 0 .15rem;
+}
+
+.star-input input:checked ~ label,
+.star-input label:hover,
+.star-input label:hover ~ label {
+  color: var(--gold);
+}
+
+.star-input input:focus-visible + label {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.journal-more {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.journal-more summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.benefit-icon {
+  font-weight: 700;
 }

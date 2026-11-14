@@ -1,0 +1,34 @@
+<% const ownList = typeof isDemo === 'undefined' || !isDemo; %>
+<section class="random-picker" data-random-picker>
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+    <div>
+      <span class="section-kicker">Can’t decide?</span>
+      <h2 class="h3 mb-1">What should I eat today?</h2>
+      <p class="text-muted mb-0"><%= pickerIntro %></p>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <% if (ownList) { %>
+        <label class="visually-hidden" for="randomScope">Pick from</label>
+        <select class="form-select w-auto" id="randomScope" data-random-scope>
+          <option value="">All saved</option>
+          <option value="want_to_try">Want to try only</option>
+          <option value="visited">Visited only</option>
+        </select>
+      <% } %>
+      <button type="button" class="btn btn-main rounded-pill px-4" data-random-button>🎲 Pick for me</button>
+    </div>
+  </div>
+  <p class="small text-muted mt-3 mb-0" data-random-empty hidden>No saved restaurants match this choice yet.</p>
+  <div class="random-result mt-4" data-random-result aria-live="polite" hidden>
+    <img class="random-image" data-random-image alt="">
+    <div>
+      <span class="saved-status-badge mb-2" data-random-status hidden></span>
+      <h3 class="h4 mb-1" data-random-name></h3>
+      <p class="restaurant-location mb-2" data-random-meta></p>
+      <p class="mb-1" data-random-order-row><strong>Must order:</strong> <span data-random-order></span></p>
+      <p class="mb-3" data-random-note-row><strong>My note:</strong> <span data-random-note></span></p>
+      <a class="card-link" data-random-link href="#"><%= pickerLinkText %></a>
+    </div>
+  </div>
+  <script type="application/json" data-random-data><%- randomJson %></script>
+</section>

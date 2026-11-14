@@ -2,11 +2,12 @@
   "name": "halal-bites-bangkok",
   "version": "1.0.0",
   "private": true,
-  "description": "Responsive halal restaurant guide with Express, EJS, sessions, and SQLite",
+  "description": "Responsive halal restaurant guide with Express, EJS, sessions, and MySQL",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "node --watch app.js"
+    "start:local": "node --env-file=.env app.js",
+    "dev": "node --watch --env-file=.env app.js"
   },
   "engines": {
     "node": ">=20"
@@ -16,6 +17,7 @@
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "express-session": "^1.18.2",
-    "sql.js": "^1.13.0"
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.5.0"
   }
 }

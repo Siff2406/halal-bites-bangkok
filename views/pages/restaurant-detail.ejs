@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<main>
+  <header class="page-header">
+    <div class="container">
+      <a class="detail-back-link" href="/restaurants">← Back to restaurants</a>
+      <span class="badge text-bg-success rounded-pill d-table mt-3 mb-3"><%= restaurant.category_name %></span>
+      <h1><%= restaurant.name %></h1>
+      <p class="mb-0"><%= restaurant.location %></p>
+    </div>
+  </header>
+  <section class="restaurant-detail-section">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-start">
+        <div class="col-12 col-lg-7">
+          <img src="/images/<%= restaurant.image %>" class="restaurant-detail-image rounded-4 shadow" alt="Illustrative dish photo for <%= restaurant.name %>">
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="detail-card">
+            <span class="section-kicker">About this place</span>
+            <h2 class="h3"><%= restaurant.name %></h2>
+            <p><%= restaurant.description %></p>
+            <div class="halal-note mb-4"><strong>Before you visit:</strong> <%= restaurant.halal_note %></div>
+            <p class="small text-muted mb-0">These details come from public guides and may be out of date, and the photo is an illustrative dish photo. They are not verified certification or a guarantee about ingredients. Contact the restaurant directly to confirm current halal status and preparation.</p>
+            <hr>
+            <h3 class="h5"><%= savedRestaurant ? 'My notes for this place' : 'Add to My List' %></h3>
+            <p class="text-muted"><%= savedRestaurant ? 'This place is in My List. Update it any time.' : 'Only you can see what you save here.' %></p>
+            <%- include('../partials/saved-restaurant-form', {
+              restaurantId: restaurant.id,
+              saved: savedRestaurant,
+              csrfToken
+            }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

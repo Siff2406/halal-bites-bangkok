@@ -4,9 +4,9 @@
     <div class="row justify-content-center">
       <div class="col-12 col-md-8 col-lg-5">
         <section class="auth-card">
-          <span class="badge text-bg-success rounded-pill mb-3">Welcome back</span>
+          <span class="badge text-bg-success rounded-pill mb-3">Your dining notebook</span>
           <h1 class="h2">Sign in</h1>
-          <p class="text-muted">Sign in to explore restaurants, food categories, and the halal guide.</p>
+          <p class="text-muted">Sign in to see the restaurants you have saved, your visit status, and your private notes.</p>
           <% if (errors.length) { %>
             <div class="alert alert-danger" role="alert">
               <ul class="mb-0">
@@ -22,8 +22,12 @@
             </div>
             <div class="mb-3">
               <label class="form-label" for="password">Password</label>
-              <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" maxlength="72" required>
+              <div class="input-group">
+                <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" maxlength="72" required>
+                <button class="btn btn-outline-success" type="button" data-password-toggle="password" aria-pressed="false">Show</button>
+              </div>
             </div>
+            <p class="text-end small mb-3"><a href="/forgot-password">Forgot password?</a></p>
             <button class="btn btn-main rounded-pill w-100 mt-2" type="submit">Sign in</button>
           </form>
           <p class="text-center mb-0 mt-4">New here? <a href="/register">Create an account</a></p>

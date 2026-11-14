@@ -7,8 +7,11 @@
         </div>
         <ul class="footer-links" aria-label="Footer navigation">
           <li><a href="/">Home</a></li>
-          <li><a href="/restaurants">Restaurants</a></li>
-          <li><a href="/categories">Categories</a></li>
+          <% if (currentUser) { %>
+            <li><a href="/restaurants">Restaurants</a></li>
+            <li><a href="/categories">Categories</a></li>
+            <li><a href="/my-list">My List</a></li>
+          <% } %>
           <li><a href="/halal-guide">Halal Guide</a></li>
           <li><a href="/about">About</a></li>
         </ul>

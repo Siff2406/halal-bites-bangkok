@@ -1,0 +1,66 @@
+<%
+  const entry = saved || {};
+  const isVisited = entry.status === 'visited';
+  const hasNotes = entry.must_order || entry.occasion_tag || entry.personal_halal_note || entry.note;
+%>
+<form action="/restaurants/<%= restaurantId %>/save" method="post" class="saved-restaurant-form" data-journal-form>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <% if (typeof from !== 'undefined' && from) { %>
+    <input type="hidden" name="from" value="<%= from %>">
+  <% } %>
+  <fieldset class="journal-step">
+    <legend class="form-label">Have you been here?</legend>
+    <div class="status-toggle">
+      <input class="btn-check" type="radio" name="status" id="statusWant-<%= restaurantId %>" value="want_to_try" data-journal-status <%= isVisited ? '' : 'checked' %>>
+      <label class="btn btn-outline-success" for="statusWant-<%= restaurantId %>">Not yet, want to try</label>
+      <input class="btn-check" type="radio" name="status" id="statusVisited-<%= restaurantId %>" value="visited" data-journal-status <%= isVisited ? 'checked' : '' %>>
+      <label class="btn btn-outline-success" for="statusVisited-<%= restaurantId %>">Yes, visited</label>
+    </div>
+  </fieldset>
+  <fieldset class="journal-step" data-journal-rating-group>
+    <legend class="form-label">How was it? <span class="text-muted fw-normal">(optional)</span></legend>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <div class="star-input">
+        <% for (let stars = 5; stars >= 1; stars--) { %>
+          <input type="radio" name="rating" id="rating<%= stars %>-<%= restaurantId %>" value="<%= stars %>" data-journal-rating <%= entry.rating === stars ? 'checked' : '' %>>
+          <label for="rating<%= stars %>-<%= restaurantId %>" title="<%= stars %> out of 5"><span class="visually-hidden"><%= stars %> out of 5 stars</span><span aria-hidden="true">★</span></label>
+        <% } %>
+      </div>
+      <button class="btn btn-link btn-sm p-0" type="button" data-journal-clear-rating>Clear rating</button>
+    </div>
+  </fieldset>
+  <details class="journal-more" <%= hasNotes ? 'open' : '' %>>
+    <summary>Add notes <span class="text-muted fw-normal">(optional)</span></summary>
+    <div class="row g-3 pt-3">
+      <div class="col-12">
+        <label class="form-label" for="savedOrder-<%= restaurantId %>">Must order</label>
+        <input class="form-control" type="text" id="savedOrder-<%= restaurantId %>" name="must_order" value="<%= entry.must_order || '' %>" maxlength="150" placeholder="A dish you loved or want to try">
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="savedOccasion-<%= restaurantId %>">Good for</label>
+        <select class="form-select" id="savedOccasion-<%= restaurantId %>" name="occasion_tag">
+          <option value="">Not set</option>
+          <% occasionTags.forEach((tag) => { %>
+            <option value="<%= tag %>" <%= entry.occasion_tag === tag ? 'selected' : '' %>><%= tag %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="savedHalal-<%= restaurantId %>">My halal check</label>
+        <input class="form-control" type="text" id="savedHalal-<%= restaurantId %>" name="personal_halal_note" value="<%= entry.personal_halal_note || '' %>" maxlength="100" placeholder="What you saw or asked yourself" aria-describedby="halalHelp-<%= restaurantId %>">
+        <div class="form-text" id="halalHelp-<%= restaurantId %>">Your own observation only. It is not a certification.</div>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="savedNote-<%= restaurantId %>">Private note</label>
+        <textarea class="form-control" id="savedNote-<%= restaurantId %>" name="note" rows="3" maxlength="500" placeholder="Anything you want to remember (max 500 characters)"><%= entry.note || '' %></textarea>
+      </div>
+    </div>
+  </details>
+  <button class="btn btn-main rounded-pill px-4 mt-3" type="submit"><%= entry.status ? 'Save changes' : 'Save to My List' %></button>
+</form>
+<% if (entry.status) { %>
+  <form action="/restaurants/<%= restaurantId %>/unsave" method="post" class="mt-2" data-confirm="Remove this place and your notes from My List?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-link btn-sm text-danger p-0" type="submit">Remove from My List</button>
+  </form>
+<% } %>

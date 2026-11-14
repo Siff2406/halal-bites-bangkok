@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1f5c45">
+  <meta name="theme-color" content="#f7f6f2">
   <title><%= title %></title>
   <link rel="stylesheet" href="/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg sticky-top shadow-sm py-3" data-bs-theme="dark" aria-label="Main navigation">
+  <nav class="navbar navbar-expand-lg sticky-top py-3" aria-label="Main navigation">
     <div class="container">
       <a class="navbar-brand" href="/">
         <span class="brand-mark" aria-hidden="true"></span>
@@ -21,16 +21,19 @@
       <div class="collapse navbar-collapse" id="navbarMenu">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li class="nav-item"><a class="nav-link <%= activePath === '/' ? 'active' : '' %>" <%= activePath === '/' ? 'aria-current="page"' : '' %> href="/">Home</a></li>
-          <li class="nav-item"><a class="nav-link <%= activePath.startsWith('/restaurants') ? 'active' : '' %>" <%= activePath.startsWith('/restaurants') ? 'aria-current="page"' : '' %> href="/restaurants">Restaurants</a></li>
-          <li class="nav-item"><a class="nav-link <%= activePath.startsWith('/categories') ? 'active' : '' %>" <%= activePath.startsWith('/categories') ? 'aria-current="page"' : '' %> href="/categories">Categories</a></li>
+          <% if (currentUser) { %>
+            <li class="nav-item"><a class="nav-link <%= activePath.startsWith('/restaurants') ? 'active' : '' %>" <%= activePath.startsWith('/restaurants') ? 'aria-current="page"' : '' %> href="/restaurants">Restaurants</a></li>
+            <li class="nav-item"><a class="nav-link <%= activePath.startsWith('/categories') ? 'active' : '' %>" <%= activePath.startsWith('/categories') ? 'aria-current="page"' : '' %> href="/categories">Categories</a></li>
+            <li class="nav-item"><a class="nav-link <%= activePath.startsWith('/my-list') ? 'active' : '' %>" <%= activePath.startsWith('/my-list') ? 'aria-current="page"' : '' %> href="/my-list">My List <span class="nav-count"><%= savedCount || 0 %></span></a></li>
+          <% } %>
           <li class="nav-item"><a class="nav-link <%= activePath.startsWith('/halal-guide') ? 'active' : '' %>" <%= activePath.startsWith('/halal-guide') ? 'aria-current="page"' : '' %> href="/halal-guide">Halal Guide</a></li>
           <li class="nav-item"><a class="nav-link <%= activePath.startsWith('/about') ? 'active' : '' %>" <%= activePath.startsWith('/about') ? 'aria-current="page"' : '' %> href="/about">About</a></li>
           <% if (currentUser) { %>
-            <li class="nav-item ms-lg-2"><span class="nav-link small">Hi, <%= currentUser.name %></span></li>
+            <li class="nav-item ms-lg-2"><span class="nav-user" aria-label="Signed in as <%= currentUser.name %>"><span class="nav-avatar" aria-hidden="true"><%= currentUser.name.charAt(0).toUpperCase() %></span><%= currentUser.name %></span></li>
             <li class="nav-item">
               <form action="/logout" method="post" class="d-inline">
                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <button class="btn btn-sm btn-outline-light rounded-pill px-3" type="submit">Sign out</button>
+                <button class="btn btn-sm btn-outline-success rounded-pill px-3" type="submit">Sign out</button>
               </form>
             </li>
           <% } else { %>

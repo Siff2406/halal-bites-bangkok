@@ -98,16 +98,99 @@ if (registrationForm) {
     confirmPassword.addEventListener("input", validatePasswordMatch);
 }
 
-let contactDemoForm = document.querySelector("#contactDemoForm");
-if (contactDemoForm) {
-    let status = document.querySelector("#contactFormStatus");
+// Journal form: the star rating only shows once the place is marked as visited.
+document.querySelectorAll("[data-journal-form]").forEach(function(form) {
+    let statusFields = form.querySelectorAll("[data-journal-status]");
+    let ratingFields = form.querySelectorAll("[data-journal-rating]");
+    let ratingGroup = form.querySelector("[data-journal-rating-group]");
 
-    contactDemoForm.addEventListener("submit", function(event) {
-        event.preventDefault();
-        status.hidden = false;
-    });
+    function clearRating() {
+        ratingFields.forEach(function(field) {
+            field.checked = false;
+        });
+    }
 
-    contactDemoForm.addEventListener("reset", function() {
-        status.hidden = true;
+    function syncRating() {
+        let visited = form.querySelector("[data-journal-status]:checked").value === "visited";
+
+        ratingGroup.hidden = !visited;
+        if (!visited) {
+            clearRating();
+        }
+    }
+
+    statusFields.forEach(function(field) {
+        field.addEventListener("change", syncRating);
     });
-}
+    form.querySelector("[data-journal-clear-rating]").addEventListener("click", clearRating);
+    syncRating();
+});
+
+// Forms that delete something ask first.
+document.querySelectorAll("form[data-confirm]").forEach(function(form) {
+    form.addEventListener("submit", function(event) {
+        if (!window.confirm(form.dataset.confirm)) {
+            event.preventDefault();
+        }
+    });
+});
+
+// Show or hide what is typed in a password field.
+document.querySelectorAll("[data-password-toggle]").forEach(function(button) {
+    let field = document.getElementById(button.dataset.passwordToggle);
+
+    button.addEventListener("click", function() {
+        let hidden = field.type === "password";
+
+        field.type = hidden ? "text" : "password";
+        button.textContent = hidden ? "Hide" : "Show";
+        button.setAttribute("aria-pressed", String(hidden));
+    });
+});
+
+// "What should I eat today?" picks one restaurant from the list embedded in the page.
+document.querySelectorAll("[data-random-picker]").forEach(function(picker) {
+    let choices = JSON.parse(picker.querySelector("[data-random-data]").textContent);
+    let scope = picker.querySelector("[data-random-scope]");
+    let result = picker.querySelector("[data-random-result]");
+    let emptyMessage = picker.querySelector("[data-random-empty]");
+    let lastPick = null;
+
+    function part(name) {
+        return picker.querySelector("[data-random-" + name + "]");
+    }
+
+    picker.querySelector("[data-random-button]").addEventListener("click", function() {
+        // The demo on the home page has no status filter, so every choice is in the pool.
+        let pool = choices.filter(function(choice) {
+            return !scope || !scope.value || choice.status === scope.value;
+        });
+
+        emptyMessage.hidden = pool.length > 0;
+        result.hidden = pool.length === 0;
+        if (pool.length === 0) {
+            return;
+        }
+
+        // Avoid showing the same place twice in a row when there is another option.
+        let pick = pool[Math.floor(Math.random() * pool.length)];
+        while (pool.length > 1 && pick === lastPick) {
+            pick = pool[Math.floor(Math.random() * pool.length)];
+        }
+        lastPick = pick;
+
+        // textContent keeps member notes as plain text.
+        part("name").textContent = pick.name;
+        part("meta").textContent = pick.meta;
+        part("image").src = pick.image;
+        part("image").alt = "Food at " + pick.name;
+        part("status").hidden = !pick.status;
+        part("status").textContent = pick.status === "visited" ? "Visited" : "Want to try";
+        part("status").className = "saved-status-badge mb-2 " + (pick.status === "visited" ? "is-visited" : "is-want");
+        part("order").textContent = pick.mustOrder || "";
+        part("order-row").hidden = !pick.mustOrder;
+        part("note").textContent = pick.note || "";
+        part("note-row").hidden = !pick.note;
+        part("link").href = pick.link;
+    });
+});

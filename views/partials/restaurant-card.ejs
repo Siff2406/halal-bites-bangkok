@@ -1,0 +1,75 @@
+<%
+  const savedStatus = restaurant.saved_status;
+  const statusClass = savedStatus === 'visited' ? 'is-visited' : savedStatus ? 'is-want' : '';
+  const journalMode = typeof showSavedActions !== 'undefined' && showSavedActions;
+  const quickSave = typeof showQuickSave !== 'undefined' && showQuickSave;
+  const isPreview = typeof preview !== 'undefined' && preview;
+  const hasJournal = restaurant.saved_rating || restaurant.saved_must_order || restaurant.saved_occasion_tag
+    || restaurant.saved_halal_note || restaurant.saved_note;
+%>
+<article class="card restaurant-card h-100 <%= statusClass %>">
+  <div class="restaurant-media">
+    <img src="/images/<%= restaurant.image %>" class="restaurant-image" alt="Illustrative dish photo for <%= restaurant.name %>" loading="lazy">
+    <span class="badge text-bg-success"><%= restaurant.category_name %></span>
+    <% if (savedStatus) { %>
+      <span class="saved-status-badge <%= statusClass %>"><%= savedStatus === 'visited' ? 'Visited' : 'Want to try' %></span>
+    <% } %>
+  </div>
+  <div class="card-body d-flex flex-column">
+    <h2 class="h5 card-title"><%= restaurant.name %></h2>
+    <p class="restaurant-location mb-2"><%= restaurant.location %></p>
+    <p><%= restaurant.description %></p>
+    <% if (hasJournal) { %>
+      <ul class="journal-facts mb-3">
+        <% if (restaurant.saved_rating) { %>
+          <li><span class="journal-stars" aria-label="My rating: <%= restaurant.saved_rating %> out of 5"><%= '★'.repeat(restaurant.saved_rating) %><span class="journal-stars-off"><%= '★'.repeat(5 - restaurant.saved_rating) %></span></span></li>
+        <% } %>
+        <% if (restaurant.saved_must_order) { %>
+          <li><strong>Must order:</strong> <%= restaurant.saved_must_order %></li>
+        <% } %>
+        <% if (restaurant.saved_occasion_tag) { %>
+          <li><span class="journal-tag"><%= restaurant.saved_occasion_tag %></span></li>
+        <% } %>
+        <% if (restaurant.saved_halal_note) { %>
+          <li><strong>My halal check:</strong> <%= restaurant.saved_halal_note %></li>
+        <% } %>
+        <% if (restaurant.saved_note) { %>
+          <li class="member-note"><strong>My note:</strong> <%= restaurant.saved_note %></li>
+        <% } %>
+      </ul>
+    <% } %>
+    <p class="halal-flag mt-auto mb-3">Halal status is not verified here. Ask the restaurant before you go.</p>
+    <% if (!isPreview) { %>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <a class="card-link" href="/restaurants/<%= restaurant.id %>">View details</a>
+      <% if (quickSave && savedStatus) { %>
+        <a class="in-list-chip" href="/my-list">✓ In My List</a>
+      <% } %>
+      <% if (quickSave && !savedStatus) { %>
+        <form action="/restaurants/<%= restaurant.id %>/quick-save" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-sm btn-outline-success rounded-pill px-3" type="submit" aria-label="Save <%= restaurant.name %> to My List">+ Save</button>
+        </form>
+      <% } %>
+    </div>
+    <% } %>
+    <% if (journalMode) { %>
+      <details class="entry-editor mt-3">
+        <summary>Edit my notes</summary>
+        <%- include('./saved-restaurant-form', {
+          restaurantId: restaurant.id,
+          saved: {
+            status: restaurant.saved_status,
+            note: restaurant.saved_note,
+            rating: restaurant.saved_rating,
+            must_order: restaurant.saved_must_order,
+            occasion_tag: restaurant.saved_occasion_tag,
+            personal_halal_note: restaurant.saved_halal_note
+          },
+          from: 'my-list',
+          csrfToken
+        }) %>
+      </details>
+    <% } %>
+  </div>
+</article>

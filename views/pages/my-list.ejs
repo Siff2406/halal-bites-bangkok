@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+<main>
+  <header class="page-header text-center">
+    <div class="container">
+      <span class="badge text-bg-success rounded-pill mb-3">Your private collection</span>
+      <h1>My List</h1>
+      <p class="mb-0">Places you saved, with your own ratings and notes. Only you can see this page.</p>
+    </div>
+  </header>
+  <section class="restaurants-section" aria-label="Your saved restaurants">
+    <div class="container">
+      <% if (passport.total) { %>
+        <section class="passport mb-4" aria-label="Halal Food Passport">
+          <div class="passport-main">
+            <span class="section-kicker">Halal Food Passport</span>
+            <p class="passport-number mb-2"><strong><%= passport.visited %></strong> of <%= passport.total %> saved places visited</p>
+            <div class="progress" role="progressbar" aria-label="Places visited" aria-valuenow="<%= passport.percent %>" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: <%= passport.percent %>%"></div>
+            </div>
+          </div>
+          <div class="passport-stat">
+            <span>Top category</span>
+            <strong><%= passport.topCategory %></strong>
+          </div>
+          <div class="passport-stat">
+            <span>My 5-star places</span>
+            <strong><%= passport.fiveStar %></strong>
+          </div>
+        </section>
+
+        <div class="mb-5">
+          <%- include('../partials/random-picker', {
+            pickerIntro: 'Let your own list choose. Pick from everything, or only one status.',
+            pickerLinkText: 'View restaurant',
+            randomJson
+          }) %>
+        </div>
+      <% } %>
+
+      <nav class="filter-bar" aria-label="Filter your saved restaurants">
+        <a class="btn btn-outline-success rounded-pill px-4 <%= selectedStatus ? '' : 'active' %>" href="/my-list" <%= selectedStatus ? '' : 'aria-current="page"' %>>All (<%= passport.total %>)</a>
+        <a class="btn btn-outline-success rounded-pill px-4 <%= selectedStatus === 'want_to_try' ? 'active' : '' %>" href="/my-list?status=want_to_try" <%= selectedStatus === 'want_to_try' ? 'aria-current="page"' : '' %>>Want to try (<%= passport.total - passport.visited %>)</a>
+        <a class="btn btn-outline-success rounded-pill px-4 <%= selectedStatus === 'visited' ? 'active' : '' %>" href="/my-list?status=visited" <%= selectedStatus === 'visited' ? 'aria-current="page"' : '' %>>Visited (<%= passport.visited %>)</a>
+      </nav>
+            <% if (restaurants.length) { %>
+        <div class="row g-4">
+          <% restaurants.forEach((restaurant) => { %>
+            <div class="col-12 col-md-6 col-lg-4">
+              <%- include('../partials/restaurant-card', { restaurant, showSavedActions: true }) %>
+            </div>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <div class="empty-state text-center">
+          <h2 class="h4"><%= passport.total ? 'Nothing here yet' : 'Your list is empty' %></h2>
+          <p>Open Restaurants and tap “+ Save” on any place you like.</p>
+          <a class="btn btn-main rounded-pill px-4" href="/restaurants">Find a restaurant</a>
+        </div>
+      <% } %>
+      <p class="small text-muted mt-4 mb-0">Restaurant details come from public guides and may be out of date. Photos are illustrative dish photos, not taken at the restaurant. Confirm current halal certification, ingredients, and preparation with each restaurant.</p>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
