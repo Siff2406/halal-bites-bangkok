@@ -46,7 +46,7 @@ The working app is rendered from `views/`. The five standalone HTML design examp
 The app is compatible with [alwaysdata's Node.js hosting](https://help.alwaysdata.com/en/docs/web-hosting/languages/nodejs/) and its hosted MariaDB/MySQL service. The provider currently lists a free personal offer with 1 GB SSD, 256 MB RAM, and 1/4 CPU; check the [current offer and terms](https://www.alwaysdata.com/en/offers/) before deployment. The free offer is resource-limited and intended for personal use.
 
 1. Create an alwaysdata account and a Node.js site in **Web > Sites**. Select a supported Node.js version (20, 22, or 24) and use the site's assigned IP and port.
-2. Upload the project files, excluding `.env`, `node_modules/`, and `data/*.sqlite`. Install dependencies in the project directory with `npm install`.
+2. Upload the project files, excluding `.env` and `node_modules/`. Install dependencies in the project directory with `npm install`.
 3. Create a MariaDB database and user in **Databases > MySQL**. Import `schema.sql` into that database using the provider's phpMyAdmin.
 4. Configure these environment variables for the site:
 
